@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Обмен диагоналей матрицы{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Лабораторная работа №5</p>
+        <h1>Обмен элементов диагоналей</h1>
+        <p class="lead">Введите квадратную матрицу, выберите способ обработки и сохраните результат в SQLite.</p>
+    </div>
+    <div class="technology-card">
+        <span>Хранилище</span>
+        <strong>SQLite + SQLAlchemy</strong>
+        <small>REST API и персональные настройки</small>
+    </div>
+</section>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="notice {{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<div class="layout">
+    <section class="panel form-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="step">Шаг 1</p>
+                <h2>Исходные данные</h2>
+            </div>
+            <span class="saved-label">Настройки запоминаются</span>
+        </div>
+        <form method="post">
+            <label for="name">Название</label>
+            <input id="name" name="name" value="Учебная матрица" maxlength="100" required>
+
+            <label for="matrix">Матрица</label>
+            <textarea id="matrix" name="matrix" rows="7" required>{{ matrix_text }}</textarea>
+            <p class="hint">Одна строка матрицы на каждой строке формы, числа разделяются пробелами.</p>
+
+            <div class="form-row">
+                <div>
+                    <label for="method">Операция</label>
+                    <select id="method" name="method">
+                        <option value="rows" {% if preference.default_method == 'rows' %}selected{% endif %}>Обмен внутри строк</option>
+                        <option value="columns" {% if preference.default_method == 'columns' %}selected{% endif %}>Обмен внутри столбцов</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="precision">Знаков после запятой</label>
+                    <select id="precision" name="precision">
+                        {% for number in range(0, 7) %}
+                            <option value="{{ number }}" {% if preference.precision == number %}selected{% endif %}>{{ number }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <button type="submit">Выполнить и сохранить</button>
+        </form>
+    </section>
+
+    <aside class="panel summary-panel">
+        <p class="step">Сводка</p>
+        <h2>История работы</h2>
+        <div class="metrics">
+            <div><strong>{{ summary.calculation_count }}</strong><span>операций</span></div>
+            <div><strong>{{ summary.average_matrix_size|round(1) }}</strong><span>средний размер</span></div>
+            <div><strong>{{ summary.most_used_method or '-' }}</strong><span>частый метод</span></div>
+        </div>
+        <p class="hint">Сводка автоматически пересчитывается по последним сохранённым операциям.</p>
+    </aside>
+</div>
+
+{% if calculation %}
+<section class="panel result-panel">
+    <div class="panel-heading">
+        <div>
+            <p class="step">Шаг 2</p>
+            <h2>Результат вычисления №{{ calculation.id }}</h2>
+        </div>
+        <span class="method-label">{{ 'По строкам' if calculation.method == 'rows' else 'По столбцам' }}</span>
+    </div>
+    <div class="matrix-comparison">
+        <div>
+            <h3>Исходная матрица</h3>
+            <table class="matrix-table">
+                {% for row in calculation.input_matrix.to_values() %}
+                <tr>{% for value in row %}<td>{{ value|round(preference.precision) }}</td>{% endfor %}</tr>
+                {% endfor %}
+            </table>
+        </div>
+        <div class="arrow">→</div>
+        <div>
+            <h3>Результат</h3>
+            <table class="matrix-table result">
+                {% for row in calculation.result_matrix.to_values() %}
+                <tr>{% for value in row %}<td>{{ value|round(preference.precision) }}</td>{% endfor %}</tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+    <div class="statistics">
+        <div><span>Минимум</span><strong>{{ statistics.minimum|round(preference.precision) }}</strong></div>
+        <div><span>Максимум</span><strong>{{ statistics.maximum|round(preference.precision) }}</strong></div>
+        <div><span>Среднее</span><strong>{{ statistics.mean|round(preference.precision) }}</strong></div>
+        <div><span>Медиана</span><strong>{{ statistics.median|round(preference.precision) }}</strong></div>
+        <div><span>Сумма</span><strong>{{ statistics.sum|round(preference.precision) }}</strong></div>
+    </div>
+</section>
+{% endif %}
+
+<section class="panel history-panel">
+    <div class="panel-heading">
+        <div>
+            <p class="step">Хранилище</p>
+            <h2>Последние операции</h2>
+        </div>
+        <a class="text-link" href="{{ url_for('api.list_calculations') }}">Открыть JSON</a>
+    </div>
+    {% if history %}
+    <div class="table-scroll">
+        <table class="data-table">
+            <thead><tr><th>ID</th><th>Название</th><th>Размер</th><th>Метод</th><th>Дата</th></tr></thead>
+            <tbody>
+            {% for item in history %}
+                <tr>
+                    <td><a class="text-link" href="{{ url_for('index', calculation_id=item.id) }}">{{ item.id }}</a></td>
+                    <td>{{ item.input_matrix.name }}</td>
+                    <td>{{ item.input_matrix.size }} × {{ item.input_matrix.size }}</td>
+                    <td>{{ 'По строкам' if item.method == 'rows' else 'По столбцам' }}</td>
+                    <td>{{ item.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="empty">История пока пуста. Выполните первую операцию.</p>
+    {% endif %}
+</section>
+{% endblock %}

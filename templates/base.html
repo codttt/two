@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Хранилище матриц{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header class="topbar">
+        <div class="page-width topbar-content">
+            <a class="brand" href="{{ url_for('index') }}">Matrix Lab</a>
+            <nav>
+                <a href="{{ url_for('index') }}">Вычисления</a>
+                <a href="{{ url_for('api.api_documentation') }}">REST API</a>
+                <a href="{{ url_for('api.get_analysis') }}">JSON-анализ</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page-width">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

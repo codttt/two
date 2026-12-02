@@ -1,0 +1,11 @@
+   table_name
+----------------
+alembic_version
+calculations
+matrices
+matrix_elements
+user_preferences
+id  source_matrix  size  method        result_matrix
+--  -------------  ----  -------  -----------------------
+ 1  Матрица 3x3       3  rows     Матрица 3x3 - результат
+ 2  Матрица 4x4       4  columns  Матрица 4x4 - результат
