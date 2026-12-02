@@ -82,6 +82,14 @@ button:hover { background: var(--accent-dark); }
 .empty { color: var(--muted); }
 .api-heading { padding: 44px 0 20px; }
 .swagger-container { margin-bottom: 40px; border: 1px solid var(--border); border-radius: 14px; background: #fff; overflow: hidden; }
+#swagger-ui .opblock-summary-path {
+    flex: 0 0 340px !important;
+    min-width: 340px !important;
+    max-width: 340px !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+}
 
 @media (max-width: 800px) {
     .page-width { width: min(100% - 24px, 1120px); }

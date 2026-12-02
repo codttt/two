@@ -70,6 +70,19 @@ def create_app(test_config=None):
         statistics = None
         matrix_text = "1 2 3\n4 5 6\n7 8 9"
 
+        calculation_id = request.args.get("calculation_id")
+        if request.method == "GET" and calculation_id:
+            try:
+                calculation = db.session.get(Calculation, int(calculation_id))
+            except ValueError:
+                calculation = None
+            if calculation is not None:
+                matrix_text = "\n".join(
+                    " ".join(f"{value:g}" for value in row)
+                    for row in calculation.input_matrix.to_values()
+                )
+                statistics = matrix_statistics(calculation.input_matrix.to_values())
+
         if request.method == "POST":
             matrix_text = request.form.get("matrix", "")
             method = request.form.get("method", preference.default_method)

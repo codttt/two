@@ -125,7 +125,7 @@
             <tbody>
             {% for item in history %}
                 <tr>
-                    <td>{{ item.id }}</td>
+                    <td><a class="text-link" href="{{ url_for('index', calculation_id=item.id) }}">{{ item.id }}</a></td>
                     <td>{{ item.input_matrix.name }}</td>
                     <td>{{ item.input_matrix.size }} × {{ item.input_matrix.size }}</td>
                     <td>{{ 'По строкам' if item.method == 'rows' else 'По столбцам' }}</td>

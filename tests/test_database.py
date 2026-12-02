@@ -165,6 +165,9 @@ class DatabaseApiTests(unittest.TestCase):
         self.assertIn("Операция выполнена", html)
         self.assertIn("Веб-матрица", html)
 
+        reopened = self.client.get("/?calculation_id=1")
+        self.assertIn("Результат вычисления №1", reopened.get_data(as_text=True))
+
     def test_web_interface_reports_input_error(self):
         result = self.client.post(
             "/",
