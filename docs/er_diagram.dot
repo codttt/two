@@ -1,0 +1,53 @@
+digraph matrix_storage {
+    graph [rankdir=LR, bgcolor="transparent", pad="0.25", nodesep="0.55", ranksep="0.75"];
+    node [shape=plain, fontname="DejaVu Sans"];
+    edge [fontname="DejaVu Sans", fontsize=10, color="#52627b"];
+
+    matrices [label=<
+        <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#2457d6">
+            <TR><TD BGCOLOR="#2457d6"><FONT COLOR="white"><B>matrices</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+            <TR><TD ALIGN="LEFT">name</TD></TR>
+            <TR><TD ALIGN="LEFT">size</TD></TR>
+            <TR><TD ALIGN="LEFT">created_at</TD></TR>
+        </TABLE>
+    >];
+
+    elements [label=<
+        <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#2457d6">
+            <TR><TD BGCOLOR="#2457d6"><FONT COLOR="white"><B>matrix_elements</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+            <TR><TD ALIGN="LEFT"><B>FK</B> matrix_id</TD></TR>
+            <TR><TD ALIGN="LEFT">row_index</TD></TR>
+            <TR><TD ALIGN="LEFT">column_index</TD></TR>
+            <TR><TD ALIGN="LEFT">value</TD></TR>
+        </TABLE>
+    >];
+
+    calculations [label=<
+        <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#2457d6">
+            <TR><TD BGCOLOR="#2457d6"><FONT COLOR="white"><B>calculations</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+            <TR><TD ALIGN="LEFT"><B>FK</B> input_matrix_id</TD></TR>
+            <TR><TD ALIGN="LEFT"><B>FK</B> result_matrix_id</TD></TR>
+            <TR><TD ALIGN="LEFT">method</TD></TR>
+            <TR><TD ALIGN="LEFT">created_at</TD></TR>
+        </TABLE>
+    >];
+
+    preferences [label=<
+        <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#2457d6">
+            <TR><TD BGCOLOR="#2457d6"><FONT COLOR="white"><B>user_preferences</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><B>PK</B> id</TD></TR>
+            <TR><TD ALIGN="LEFT">client_id (UNIQUE)</TD></TR>
+            <TR><TD ALIGN="LEFT">default_method</TD></TR>
+            <TR><TD ALIGN="LEFT">precision</TD></TR>
+            <TR><TD ALIGN="LEFT">theme</TD></TR>
+        </TABLE>
+    >];
+
+    matrices -> elements [label="1:N", arrowhead="crow", arrowtail="tee", dir="both"];
+    matrices -> calculations [label="input 1:N", arrowhead="crow", arrowtail="tee", dir="both"];
+    matrices -> calculations [label="result 1:N", arrowhead="crow", arrowtail="tee", dir="both"];
+    preferences -> calculations [style=dashed, label="настройки интерфейса"];
+}
