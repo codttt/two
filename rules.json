@@ -1,0 +1,58 @@
+[
+  {
+    "id": "R1",
+    "goal": "all",
+    "operation": "union",
+    "recommendation": "Использовать объединение A | B",
+    "explanation": "для получения всех элементов достаточно объединить множества"
+  },
+  {
+    "id": "R2",
+    "goal": "common",
+    "operation": "intersection",
+    "recommendation": "Использовать пересечение A & B",
+    "explanation": "общие элементы находятся пересечением множеств"
+  },
+  {
+    "id": "R3",
+    "goal": "only_a",
+    "operation": "difference_a",
+    "recommendation": "Использовать разность A - B",
+    "explanation": "из A нужно исключить элементы, которые входят в B"
+  },
+  {
+    "id": "R4",
+    "goal": "only_b",
+    "operation": "difference_b",
+    "recommendation": "Использовать разность B - A",
+    "explanation": "из B нужно исключить элементы, которые входят в A"
+  },
+  {
+    "id": "R5",
+    "goal": "different",
+    "operation": "symmetric_difference",
+    "recommendation": "Использовать симметрическую разность A ^ B",
+    "explanation": "нужны элементы, которые присутствуют только в одном множестве"
+  },
+  {
+    "id": "R6",
+    "goal": "subset",
+    "operation": "subset",
+    "recommendation": "Проверить отношение подмножества A <= B",
+    "explanation": "каждый элемент A должен входить в B"
+  },
+  {
+    "id": "R7",
+    "goal": "equal",
+    "operation": "equal",
+    "recommendation": "Проверить равенство A == B",
+    "explanation": "равные множества содержат одинаковые элементы"
+  },
+  {
+    "id": "R8",
+    "goal": "disjoint",
+    "operation": "disjoint",
+    "recommendation": "Проверить отсутствие пересечения A.isdisjoint(B)",
+    "explanation": "у непересекающихся множеств нет общих элементов"
+  }
+]

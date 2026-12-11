@@ -30,7 +30,7 @@ class DatabaseApiTests(unittest.TestCase):
     def test_health_and_openapi_are_available(self):
         health = self.client.get("/health")
         self.assertEqual(health.status_code, 200)
-        self.assertEqual(health.get_json()["version"], "1.2.0")
+        self.assertEqual(health.get_json()["version"], "1.3.0")
 
         specification = self.client.get("/api/openapi.json")
         self.assertEqual(specification.status_code, 200)

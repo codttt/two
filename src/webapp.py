@@ -60,7 +60,7 @@ def create_app(test_config=None):
 
     @app.get("/health")
     def health():
-        return {"status": "ok", "version": "1.2.0"}
+        return {"status": "ok", "version": "1.3.0"}
 
     @app.route("/", methods=["GET", "POST"])
     def index():
